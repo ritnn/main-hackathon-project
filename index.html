@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAPO Resolve</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          LAPO Resolve
+          <span class="brand-sub">Real-time transaction issue triage</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="view-toggle">
+          <button class="active" data-view="customer">📱 Customer App</button>
+          <button data-view="dashboard">📊 Bank Dashboard</button>
+        </div>
+        <div
+          class="notif-bell"
+          onclick="switchToDashboard()"
+          title="View dashboard"
+        >
+          🔔
+          <span class="notif-count" id="notifCount">5</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOMER VIEW -->
+    <div class="stage active" id="stage-customer">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="app-header">
+              <div class="app-greet">Good afternoon,</div>
+              <div class="app-name">Adaeze Okafor</div>
+            </div>
+            <div class="balance-card">
+              <div class="bal-label">Available Balance</div>
+              <div class="bal-amount">₦184,250.00</div>
+              <div class="bal-row">
+                <div class="bal-item"><strong>₦52,000</strong>Total In</div>
+                <div class="bal-item"><strong>₦36,900</strong>Total Out</div>
+                <div class="bal-item"><strong>3</strong>Transactions</div>
+              </div>
+            </div>
+            <div class="quick-actions">
+              <div class="qa-item">
+                <div class="qa-icon">↗</div>
+                Send
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon">↙</div>
+                Receive
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon">⚡</div>
+                Airtime
+              </div>
+              <div class="qa-item">
+                <div class="qa-icon">▦</div>
+                Bills
+              </div>
+            </div>
+
+            <!-- NAV TABS -->
+            <div style="padding: 16px 16px 0">
+              <div class="nav-tabs">
+                <div
+                  class="nav-tab active"
+                  onclick="switchTab('history', this)"
+                >
+                  Transaction History
+                </div>
+                <div class="nav-tab" onclick="switchTab('track', this)">
+                  Track Complaint
+                </div>
+              </div>
+            </div>
+
+            <!-- HISTORY TAB -->
+            <div id="tab-history">
+              <div class="sec-label">
+                Recent Transactions <span>Tap to report issue</span>
+              </div>
+              <div class="txn-list" id="txnList">
+                <div class="txn-item" onclick="openSheet('t1')" id="txn-t1">
+                  <div class="txn-left">
+                    <div class="txn-dot out">↗</div>
+                    <div>
+                      <div class="txn-name">Transfer to Tunde B.</div>
+                      <div class="txn-meta">Today, 11:42 AM · TX88291</div>
+                    </div>
+                  </div>
+                  <div class="txn-right">
+                    <div class="txn-amt">₦25,000</div>
+                    <div class="txn-status pending">Pending 6h</div>
+                  </div>
+                </div>
+                <div class="txn-item" onclick="openSheet('t2')" id="txn-t2">
+                  <div class="txn-left">
+                    <div class="txn-dot fail">⚠</div>
+                    <div>
+                      <div class="txn-name">Airtime — MTN</div>
+                      <div class="txn-meta">Today, 9:15 AM · TX88204</div>
+                    </div>
+                  </div>
+                  <div class="txn-right">
+                    <div class="txn-amt">₦2,000</div>
+                    <div class="txn-status fail">No receipt</div>
+                  </div>
+                </div>
+                <div class="txn-item" onclick="openSheet('t3')" id="txn-t3">
+                  <div class="txn-left">
+                    <div class="txn-dot out">↗</div>
+                    <div>
+                      <div class="txn-name">DSTV Subscription</div>
+                      <div class="txn-meta">Today, 8:01 AM · TX88180</div>
+                    </div>
+                  </div>
+                  <div class="txn-right">
+                    <div class="txn-amt">₦9,900</div>
+                    <div class="txn-status fail">Charged twice</div>
+                  </div>
+                </div>
+                <div class="txn-item" onclick="openSheet('t4')" id="txn-t4">
+                  <div class="txn-left">
+                    <div class="txn-dot in">↙</div>
+                    <div>
+                      <div class="txn-name">Savings deposit</div>
+                      <div class="txn-meta">Yesterday, 4:03 PM · TX87903</div>
+                    </div>
+                  </div>
+                  <div class="txn-right">
+                    <div class="txn-amt">₦15,000</div>
+                    <div class="txn-status ok">Successful</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRACK TAB -->
+            <div id="tab-track" style="display: none">
+              <div class="track-wrap">
+                <p
+                  style="
+                    font-size: 12.5px;
+                    color: var(--muted);
+                    margin-bottom: 14px;
+                    line-height: 1.5;
+                  "
+                >
+                  Enter your tracking reference to check the status of your
+                  complaint.
+                </p>
+                <div class="track-input-row">
+                  <input
+                    class="track-input"
+                    id="trackInput"
+                    placeholder="e.g. LP-123456"
+                    maxlength="12"
+                  />
+                  <button class="track-btn" onclick="trackTicket()">
+                    Track
+                  </button>
+                </div>
+                <div id="trackResult"></div>
+              </div>
+            </div>
+
+            <!-- SHEET -->
+            <div class="sheet-backdrop" id="sheetBackdrop">
+              <div class="sheet" id="sheetContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <div class="stage" id="stage-dashboard">
+      <div class="dash-wrap">
+        <div class="proof-banner">
+          <div class="proof-text">
+            <h3>Why LAPO Resolve exists</h3>
+            <p>
+              LAPO's app store reviews show customers reporting undelivered
+              transfers, double debits, and unresponsive support — with no
+              structured triage system today.
+            </p>
+            <div class="rating-pill">
+              ⭐ 2.5/5 stars · 83 ratings · LAPO App Store
+            </div>
+          </div>
+          <div class="proof-quotes">
+            <div class="quote-chip">
+              "Sent money 4 days ago, not received. Support doesn't pick up."
+              <span class="src">— App Store review</span>
+            </div>
+            <div class="quote-chip">
+              "Debited twice, receiver never credited. No response anywhere."
+              <span class="src">— Play Store review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-head">
+          <div>
+            <h1>Issue Triage Dashboard</h1>
+            <p>Live view — updates in real time as customer reports come in</p>
+          </div>
+          <div class="dash-filters">
+            <div class="live-badge">
+              <div class="live-dot"></div>
+              LIVE
+            </div>
+            <div class="filter-chip">Today</div>
+            <div class="filter-chip">All Branches</div>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-card" id="kpiCardTotal">
+            <div class="kpi-label">Issues Logged</div>
+            <div class="kpi-val" id="kpiTotal">0</div>
+            <div class="kpi-sub" id="kpiTotalSub">Loading...</div>
+          </div>
+          <div class="kpi-card red" id="kpiCardHigh">
+            <div class="kpi-label">High Urgency</div>
+            <div class="kpi-val" id="kpiHigh">0</div>
+            <div class="kpi-sub flag">Needs review now</div>
+          </div>
+          <div class="kpi-card green" id="kpiCardResolved">
+            <div class="kpi-label">Resolved</div>
+            <div class="kpi-val" id="kpiResolved">0</div>
+            <div class="kpi-sub good">Tickets closed</div>
+          </div>
+          <div class="kpi-card" id="kpiCardTop">
+            <div class="kpi-label">Top Issue</div>
+            <div class="kpi-val" id="kpiTop" style="font-size: 16px">—</div>
+            <div class="kpi-sub flag">Most reported</div>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="panel">
+            <h2>Live Ticket Feed</h2>
+            <div class="panel-sub">
+              Sorted by urgency · click Progress or Resolve to update status
+              live
+            </div>
+            <div id="liveTicketFeed"></div>
+          </div>
+          <div class="panel esc-panel">
+            <h2>⚠ Auto-Escalation Alerts</h2>
+            <div class="panel-sub">
+              Pattern detected — requires priority action
+            </div>
+            <div id="escalationFeed"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Issue Breakdown by Type</h2>
+          <div class="panel-sub">
+            Updates live — identifies root causes, not just symptoms
+          </div>
+          <div class="bar-list">
+            <div>
+              <div class="bar-item-label">
+                <span class="name">Double debit</span
+                ><span class="pct" id="bp0">0%</span>
+              </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  id="bf0"
+                  style="width: 0%; background: var(--red)"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-label">
+                <span class="name">Money not received</span
+                ><span class="pct" id="bp1">0%</span>
+              </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  id="bf1"
+                  style="width: 0%; background: var(--amber)"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-label">
+                <span class="name">No receipt issued</span
+                ><span class="pct" id="bp2">0%</span>
+              </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  id="bf2"
+                  style="width: 0%; background: var(--leaf)"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-label">
+                <span class="name">App froze / crashed</span
+                ><span class="pct" id="bp3">0%</span>
+              </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  id="bf3"
+                  style="width: 0%; background: #3b82f6"
+                ></div>
+              </div>
+            </div>
+            <div>
+              <div class="bar-item-label">
+                <span class="name">Other</span
+                ><span class="pct" id="bp4">0%</span>
+              </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  id="bf4"
+                  style="width: 0%; background: #c9c2ab"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
